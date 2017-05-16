@@ -15,13 +15,61 @@
 
 ### 1.4 구조(Structure)
 Section 2에서 우리는 MCTS를 위한 단계를 설정하는 표기법과 용어를 소개하며 AI와 게임의 중점적인 개념을 제시합니다.
+
 Section 3에서 MCTS 알고리즘과 그것의 핵심 컴포넌트들이 자세하게 기술될 것입니다.
+
 Section 4는 지금까지 제시되온 주요 변종(Variations)을 설명할 것입니다.
+
 Section 5에서는 search tree의 경로를 찾고 구축하는 tree policy의 개선 사항을 고려해보도록 하죠.
+
 Section 6에서는 다른 개선 사항, 특히 시뮬레이션 및 역전파 단계를 고려합니다.
+
 Section 7에서는 게임과 다른 영역 모두에서 MCTS가 적용된 주요 응용 프로그램을 조사합니다.
+
 Section 8에서는 MCTS의 장단점을 알아보고 MCTS가 적용된 분야를 더 살펴보며 요약정리 하겠습니다.
 
-1. Make my changes
-  1. Fix bug
-  2. Improve formatting
+1. Introduction
+    Overview; Importance; Aim; Structure
+
+2. Background
+    1. Decision Theory: MDPs; POMDPs
+    2. Game Theory: Combinatorial Games; AI in Games
+    3. Monte Carlo Methods
+    4. Bandit-Based Methods: regret; UCB
+
+3. MonteCarlo Tree Search
+    1. Algorithm
+    2. Development
+    3. UCT: Algorithm; Convergence to Minimax
+    4. Characteristics: Aheuristic; Anytime; Asymmetric
+    5. Comparison with Other Algorithms
+    6. Terminology
+
+4. Variations
+    1. Flat UCB
+    2. Bandit Algorithm for Smooth Trees
+    3. Learning in MCTS: TDL; TDMC(λ); BAAL
+    4. Single-Player MCTS: FUSE
+    5. Multi-player MCTS: Coalition Reduction
+    6. Multi-agent MCTS: Ensemble UCT
+    7. Real-time MCTS
+    8. Nondeterministic MCTS: Determinization; HOP; Sparse UCT; ISUCT; Multiple MCTS; UCT+; MC; MCCFR; Modeling; Simultaneous Moves
+    9. Recursive Approaches: Reflexive MC; Nested MC; NRPA; Meta-MCTS; HGSTS
+    10. Sample-Based Planners: FSSS; TAG; RRTs; UNLEO; UCTSAT; ρUCT; MRW; MHSP
+
+5. Tree Policy Enhancements
+    1. Bandit-Based: UCB1-Tuned; Bayesian UCT; EXP3; HOOT; Other
+    2. Selection: FPU; Decisive Moves; Move Groups; Transpositions; Progressive Bias; Opening Books; MCPG; Search Seeding; Parameter Tuning; History Heuristic; Progressive History
+    3. AMAF: Permutation; α-AMAF Some-First; Cutoff; RAVE; Killer RAVE; RAVE-max; PoolRAVE
+    4. Game-Theoretic: MCTS_Solver; MC-PNS; Score Bounded MCTS
+    5. Pruning: Absolute; Relative; Domain Knowledge
+    6. Expansion
+
+6. Other Enhancements
+    1. Simulation: Rule-Based; Contextual; Fill the Board; Learning; MAST; PAST; FAST; History Heuristics; Evaluation; Balancing; Last Good Reply; Patterns
+    2. Backpropagation: Weighting; Score Bonus; Decay; Transposition Table Updates
+    3. Parallelisation: Leaf; Root; Tree; UCT-Treesplit; Threading and Synchronisation
+    4. Considerations: Consistency; Parameterisation; Comparing Enhancements
+
+7. Applications
+8. Summary
