@@ -1,3 +1,4 @@
+html header: <script type="text/javascript"  src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script> 
 # MCTR
 ## 1. 소개
  몬테카를로는 decision space에서 랜덤 샘플들을 통해 얻어진 도메인의 최적의 결정을 찾기 위한 방법이며 결과에 따른 search tree를 만들게 됩니다. 특히 게임이나 계획문제처럼 연속적인 결정문제로서 표현될 수 있는 AI분야에서 이미 심오한 영향을 끼치고 있습니다.
@@ -73,3 +74,46 @@ Section 8에서는 MCTS의 장단점을 알아보고 MCTS가 적용된 분야를
 
 7. Applications
 8. Summary
+
+## 2. BACKGROUND
+이 섹션에서는 MCTS 기술의 발전의 주요한 배경 이론들을 서술 할 것입니다. 여기서는 결정이론(decision theory), 게임이론(game theory), 몬테카를로 그리고 bandit-based methods 를 다룹니다. 게임이론을 특히 강조합니다! 게임이론은 MCTS가 가장 많이 사용되는 도메인입니다!
+
+### 2.1 Decision Theory
+결정이론(Decision theory)은 확률이론(probability theory)과 효용이론(utility theory)의 결합이며 불확실함 속에서 의사결정을 하기위한 형식적(formal)이고 완전(complete)한 framework를 제공합니다. 효용성(utility)이 결정의 연속에 의해 정의 된 문제는 operation research와 마르코프 결정 과정의 연구에서 추구되었습니다.
+
+#### 2.1.1 Markov Decision Processes (MDPs)
+마코프 결정 과정(Markov decision process; MDP)은 4개의 컴포넌트를 이용해 충분히 관측가능한 환경에서 연속적인 결정문제를 모델링합니다.
+S: 상태 집합(set of states), ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D)는 최초의 상태값 입니다.
+
+A: 행동 집합(set of actions)
+
+![equation](https://latex.codecogs.com/gif.latex?T%28s%2Ca%2C%7B%20%7B%20s%20%7D%5E%7B%20%27%20%7D%20%7D%29) : ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D) 상태에 닿을 확률을 결정하는 변환 모델
+
+R(s) : 보상 함수(reward function)
+
+전반적인 결정은 (state, action)쌍의 연속으로서 모델링됩니다. 다음 상태 ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D) 은 현재 상태 s와 선택된 행동 a에 의존하는 확률 분포에 의해 결정됩니다. 정책은 어떤 행동이 S안의 각 상태로부터 선택될지 명시되있는 상태(states)로부터 행동(action)으로의 매핑입니다. 궁극적인 목표는 가장 높은 기대보상치(expected reward)를
+ 산출하는 policy ![equation](https://latex.codecogs.com/gif.latex?%5Cpi)를 찾는 것입니다.
+
+#### 2.1.2 개별적으로 관측 가능한 Markov Decision Processes
+각각의 상태가 충분히 관측 가능하지 않다면 POMDP(Partially Observable Markov Decision Process)모델이 대신 사용되어야 합니다. 이것은 더 수식이 복잡하며 추가적으로 요구되는것이 있습니다.
+    -![equation](https://latex.codecogs.com/gif.latex?O%28s%2Co%29) : 상태 s에서 관측값 o를 인지 할 확률을 지정하는 관측 모델
+많은 MDP와 POMDP 접근법은 이 논문의 범위를 벗어나지만 각 상태는 행동들을 벗어나는 확률분포보다는 단일 행동에 매핑된다는 점에서 모든 경우에 최적의 policy는 결정적(deterministic)입니다.
+
+###2.2 Game Theory
+게임이론은 결정이론(decision theory)을 다수 에이전트들의 상호작용으로 확대한 개념입니다. 게임이란 한명 혹은 그 이상의 플레이어의 상호작용을 통해 명시된 성과를 얻을 수 있도록 하는 규칙들의 집합으로 정의됩니다. 게임은 다음의 컴포넌트들로 구성되어있습니다.
+
+  -![equation](https://latex.codecogs.com/gif.latex?S) : 상태 집합(set of states), ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D)는 최초의 상태값 입니다.
+
+  -![equation](https://latex.codecogs.com/gif.latex?%7B%20S%20%7D_%7B%20T%20%7D%5Csubseteq%20S) : 말단 상태의 집합(The set of terminal states.)
+
+  -![equation](https://latex.codecogs.com/gif.latex?n%5Cin%20%5CNu) : 플레이어의 수
+
+  -![equation](https://latex.codecogs.com/gif.latex?A) : 행동들의 집합(The set of actions)
+
+  -![equation](https://latex.codecogs.com/gif.latex?f%3AS%5Ctimes%20A%5Cquad%20-%3E%5Cquad%20S) : 상태변화함수(The state transition function)
+
+  -![equation](https://latex.codecogs.com/gif.latex?R%3AS-%3E%7B%20%5CRe%20%7D%5E%7B%20k%20%7D) : 효용함수(The utility function).
+
+  -![equation](https://latex.codecogs.com/gif.latex?%5Crho%20%5Cquad%20%3A%5Cquad%20S%5Cquad%20-%3E%5Cquad%20%280%2C1%2C...%2Cn%29) : 각 상태에서 행동하려고 하는 플레이어
+
+각 게임은 상태 ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D)에서 시작하여 어떤 터미널 상태에 도달 할 때까지 시간 t = 1,2,... 에 걸쳐 진행합니다. 각 플레이어 ![equation](https://latex.codecogs.com/gif.latex?%7B%20k%20%7D_%7B%20i%20%7D)는 함수  ![equation](https://latex.codecogs.com/gif.latex?%u3139)를 경유하여 다음 단계  ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%20t&plus;1%20%7D)로 가는 행동(예:영화 만들기)을 취합니다. 각 플레이어는 그들의 performance에 값을 할당하는 보상(효용함수 R로 정의된)을 받습니다. 이 값들(금전적 혹은 포인트수를 나타내는 양의 숫자, 발생 비용을 나타내는 음의 수)은 임의의 수입니다. 하지만 많은 게임에서 비 단말(non-terminal) 상태에 0의 보상을 할당하고 이겼을때는 +1, 비겼을 때는 0, 졌을 때는 -1을 각각 할당해 주는것이 일반적입니다. 이것들은 단말상태(terminal state)의 게임 이론적 값들 입니다. 각각의 플레이어들의 전략(혹은 정책(policy))은 상태 s가 주어졌을 때 행동 a를 선택할 확률을 결정하는 역할을 합니다. 만약 어떤 플레이어도 일방적으로 전략을 바꿈으로써 이익을 취할 수 없다면 해당 플레이어 전략들의 조합(Combination)은 내쉬 균형(Nash equilibrium)을 형성하게 됩니다. 그러한 균형(equilibrium)은 항상 존재하지만, 실제 게임에서 그것을 계산하는 것은 일반적으로 굉장히 어렵습니다.
