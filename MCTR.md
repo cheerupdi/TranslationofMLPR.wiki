@@ -117,7 +117,7 @@ R(s) : 보상 함수(reward function)
 
 각 게임은 상태 ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D)에서 시작하여 어떤 터미널 상태에 도달 할 때까지 시간 t = 1,2,... 에 걸쳐 진행합니다. 각 플레이어 ![equation](https://latex.codecogs.com/gif.latex?%7B%20k%20%7D_%7B%20i%20%7D)는 함수  ![equation](https://latex.codecogs.com/gif.latex?%u3139)를 경유하여 다음 단계  ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%20t&plus;1%20%7D)로 가는 행동(예:영화 만들기)을 취합니다. 각 플레이어는 그들의 performance에 값을 할당하는 보상(효용함수 R로 정의된)을 받습니다. 이 값들(금전적 혹은 포인트수를 나타내는 양의 숫자, 발생 비용을 나타내는 음의 수)은 임의의 수입니다. 하지만 많은 게임에서 비 단말(non-terminal) 상태에 0의 보상을 할당하고 이겼을때는 +1, 비겼을 때는 0, 졌을 때는 -1을 각각 할당해 주는것이 일반적입니다. 이것들은 단말상태(terminal state)의 게임 이론적 값들 입니다. 각각의 플레이어들의 전략(혹은 정책(policy))은 상태 s가 주어졌을 때 행동 a를 선택할 확률을 결정하는 역할을 합니다. 만약 어떤 플레이어도 일방적으로 전략을 바꿈으로써 이익을 취할 수 없다면 해당 플레이어 전략들의 조합(Combination)은 내쉬 균형(Nash equilibrium)을 형성하게 됩니다. 그러한 균형(equilibrium)은 항상 존재하지만, 실제 게임에서 그것을 계산하는 것은 일반적으로 굉장히 어렵습니다.
 
-####2.2.1. 조합 게임(Combinatorial Games)
+#### 2.2.1. 조합 게임(Combinatorial Games)
 
 게임은 다음의 특성에 따라 분류됩니다.
 
@@ -133,12 +133,32 @@ R(s) : 보상 함수(reward function)
 
 위의 특성을 전부 만족시키며 두명이 플레이하는 게임은 조합 게임(Combinatorial Games)로 기술됩니다. 이것들은 바둑, 체스, Tic-Tac-Toe 등과 같은 게임을 포함합니다. 솔리테르 퍼즐(solitaire puzzles)는 퍼즐 디자이너와 puzzle solver간에 combinatorial game으로 묘사 될 수 있지만, 2 인 이상의 게임은 게임 도중 발생 할 수 있는 연합의 사회적 측면으로 인해 조합으로 간주되지 않습니다. Combinatorial 게임은 AI 실험을 위한 우수한 마루타를 만듭니다. 이것들은 단순한 규칙에 의해 정의 된 환경들로 제어되는 것으로 보일 것입니다. 하지만 Go에 의해 입증 된 바와 같이 상당한 연구 과제를 제시 할 수 있을 정도로 일반적으로는 상당히 심오하고 복잡합니다.
 
-#### 2.2.2 실제 게임에서의 인공지능(AI in Real Games)
+#### 2.2.2. 실제 게임에서의 인공지능(AI in Real Games)
 실세계의 게임들은 일반적으로 지연적 보상 구조(delayed reward structure)를 수반하게 됩니다. 단말들(terminal states)에서 얻어지는 이 보상들은 각 플레이어들이 얼마나 잘 하고 있는지를 정확하게 묘사합니다. 그러므로 게임들은 일반적으로 다음과 같은 결정트리의 형태로 설계됩니다.  
 
-  -미니맥스(Minimax)는 각 상태에서 상대의 최대 보상을 최소화 하는 시도를 합니다. 그리고 이것은 두 플레이어의 combinatorial games를 위한 전통적인 탐색 접근법입니다. 탐색은 일반적으로 시기상조적으로 중단하게 되며, 게임의 성과를 측정하는데 사용되는 value function을 사용합니다. 일반적으로 ![equation](https://latex.codecogs.com/gif.latex?%5Calpha%20-%5Cbeta)휴리스틱이 트리를 가지치기하는데 사용하게 됩니다. 그리고 ![equation](https://latex.codecogs.com/gif.latex?max%5E%7B%20n%20%7D)알고리즘은 비제로섬게임의 미니맥스와 흡사합니다.
+  -미니맥스(Minimax)는 각 상태에서 상대의 최대 보상을 최소화 하는 시도를 합니다. 그리고 이것은 두 플레이어의 combinatorial games를 위한 전통적인 탐색 접근법입니다. 탐색은 일반적으로 시기상조적으로 중단하게 되며, 게임의 성과를 측정하는데 사용되는 value function을 사용합니다. 일반적으로 ![equation](https://latex.codecogs.com/gif.latex?%5Calpha%20-%5Cbeta)휴리스틱이 트리를 가지치기하는데 사용하게 됩니다. 그리고 ![equation](https://latex.codecogs.com/gif.latex?max%5E%7B%20n%20%7D)알고리즘은 비제로섬게임의 미니맥스와 흡사합니다.(사이트 참고 http://www.aistudy.com/ai/game_rich.htm)
 
   -익스펙티맥스(expectimax)는 어떤 상태에서 다른 상태로의 전환이 확률론적(probabilistic)인 확률적(stochastic) 게임에 대한 minimax를 일반화된 형태입니다. chance node의 값은 확률에 따라 매겨진 자식노드들의 가중치 합으로 정의됩니다. 그렇지 않다면 검색방법은 ![equation](https://latex.codecogs.com/gif.latex?%7B%20max%20%7D%5E%7B%20n%20%7D)과 동일합니다. 가지치기 전략들은 chance node들의 영향으로 인해 더 어려워집니다.
 
   -Miximax는 single-player expectimax 와 유사하며 주로 완전한 정보를 얻을 수 없는 게임에서 사용됩니다. 상대 결정 노드(opponent decision node)를 chance node로 취급하기 위해 미리 정의 된 상대 전략(opponent strategy)을 사용합니다.
 
+### 2.3. Monte Carlo Methods
+  몬테카를로 방법은 난해한 적분에 대한 근사치를 구하기 위해 사용 된 통계 물리학에 뿌리를 두고 있으며 게임 연구를 비롯한 다양한 영역에서 사용되었습니다. Abramson은 샘플링 방법이 게임 이론적 이동 값을 구하는데 유용함을 증명하기도 하였습니다. Gelly와 Silver가 사용하는 노테이션을 적용하면 행동의 Q-value는 단순히 그 액션에 대한 기대보상(expected reward)입니다:
+
+![equation](https://latex.codecogs.com/gif.latex?Q%28s%2Ca%29%3D%5Cfrac%20%7B%201%20%7D%7B%20N%28s%2Ca%29%20%7D%20%5Csum%20_%7B%20i%3D1%20%7D%5E%7B%20N%28s%29%20%7D%7B%20%7B%20%5CIota%20%7D_%7B%20i%20%7D%28s%2Ca%29%7B%20z%20%7D_%7B%20i%20%7D%20%7D)
+
+  - ![equation](https://latex.codecogs.com/gif.latex?N%28s%2Ca%29) : 상태 s에서 선택되온 행동 a의 횟수입니다. 
+
+  - ![equation](https://latex.codecogs.com/gif.latex?N%28s%29) : 는 상태 s로부터 발생해온 게임의 횟수입니다.
+
+  - ![equation](https://latex.codecogs.com/gif.latex?%7B%20z%20%7D_%7B%20i%20%7D) : s로부터 발생한 i번째 시뮬레이션의 결과입니다.
+
+  - ![equation](https://latex.codecogs.com/gif.latex?%7B%20%5CIota%20%7D_%7B%20i%20%7D%28s%2Ca%29) : i 번째 시뮬레이션 동안 에지 (s, a)가 횡단되었는지 여부를 1과 0으로 나타내는 지시함수라 보시면 됩니다.
+
+균일하게 샘플링되어 주어진 상태의 행동에서 몬테카를로 접근법은 플랫 몬테카를로(flat monte carlo)로 기술됩니다. 플랫 몬테카를로의 성능은 Ginsberg와 Sheppard에 의해 증명이 됬습니다. Ginsberg와 Sheppard는 Bridge게임과 Scrabble게임에서 세계 챔피온으로 우뚝서는데  이러한 접근법을 사용했습니다. 하지만 상대 모델(opponent model)을 고려하지 않았기 때문에 플랫 몬테카를로가 실패한 사례를 만드는 것은  간단합니다.
+ Althofer는 non-tight 상황에서 플랫 몬테카를로의 laziness(게으름)을 설명하였습니다. 또한 발생할 수 있는 예기치 않은 basin 동작에 대해 설명합니다. 이 동작은 주어진 문제에 대해 최적의 UCT 검색 매개 변수를 찾는 데 도움이 될 수 있습니다.
+ 과거 경험에 기초한 편향된 행동 선택으로부터 게임 이론적 추정량(game-theoretic extimates)의 신뢰성을 향상시키는것이 가능합니다. 지금까지 수집 된 추정치를 사용하여 중급 보상(intermediate reward)이 높은 이동으로 이동 선택을 바이어스하는 것이 현명합니다.
+
+### 2.4 Bandit-Based Methods
+Bandit problems는 최적의 행동을 끊임없이 취함으로써 축적되는 보상을 최대화 하기 위하여 K개의 행동들중에 하나를 선택해야 할 필요가 있을 때의 연속적인 결정문제(decision problems)로 잘 알려져 있습니다. 보상의 분포가 어떻게 생긴지 잘 모를뿐더러 과거 관측치에 따르면 잠재적인 보상이 측정될수 있기때문에 어떤 행동을 선택하는건 참 어렵습니다. 이건 활용-탐험 딜레마(exploitation-exploration dilemma)를 야기합니다. 현재 최적 상태라고 여겨지는 행동을 활용할지와 현재는 부차적인 것으로 보이지만 장기적으로는 우월 할 수 있는 다른 행동을 탐험할지 여부를 균형을 맞추는게 필요한 문제가 활용-탐험 딜레마(exploitation-exploration dilemma) 입니다.
+ ㅇ
