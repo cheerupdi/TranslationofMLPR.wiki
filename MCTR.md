@@ -77,10 +77,10 @@ Section 8에서는 MCTS의 장단점을 알아보고 MCTS가 적용된 분야를
 ## 2. BACKGROUND
 이 섹션에서는 MCTS 기술의 발전의 주요한 배경 이론들을 서술 할 것입니다. 여기서는 결정이론(decision theory), 게임이론(game theory), 몬테카를로 그리고 bandit-based methods 를 다룹니다. 게임이론을 특히 강조합니다! 게임이론은 MCTS가 가장 많이 사용되는 도메인입니다!
 
-### 2.1 Decision Theory
+### 2.1. Decision Theory
 결정이론(Decision theory)은 확률이론(probability theory)과 효용이론(utility theory)의 결합이며 불확실함 속에서 의사결정을 하기위한 형식적(formal)이고 완전(complete)한 framework를 제공합니다. 효용성(utility)이 결정의 연속에 의해 정의 된 문제는 operation research와 마르코프 결정 과정의 연구에서 추구되었습니다.
 
-#### 2.1.1 Markov Decision Processes (MDPs)
+#### 2.1.1. Markov Decision Processes (MDPs)
 마코프 결정 과정(Markov decision process; MDP)은 4개의 컴포넌트를 이용해 충분히 관측가능한 환경에서 연속적인 결정문제를 모델링합니다.
 S: 상태 집합(set of states), ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D)는 최초의 상태값 입니다.
 
@@ -93,12 +93,12 @@ R(s) : 보상 함수(reward function)
 전반적인 결정은 (state, action)쌍의 연속으로서 모델링됩니다. 다음 상태 ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D) 은 현재 상태 s와 선택된 행동 a에 의존하는 확률 분포에 의해 결정됩니다. 정책은 어떤 행동이 S안의 각 상태로부터 선택될지 명시되있는 상태(states)로부터 행동(action)으로의 매핑입니다. 궁극적인 목표는 가장 높은 기대보상치(expected reward)를
  산출하는 policy ![equation](https://latex.codecogs.com/gif.latex?%5Cpi)를 찾는 것입니다.
 
-#### 2.1.2 개별적으로 관측 가능한 Markov Decision Processes
+#### 2.1.2. 개별적으로 관측 가능한 Markov Decision Processes
 각각의 상태가 충분히 관측 가능하지 않다면 POMDP(Partially Observable Markov Decision Process)모델이 대신 사용되어야 합니다. 이것은 더 수식이 복잡하며 추가적으로 요구되는것이 있습니다.
     -![equation](https://latex.codecogs.com/gif.latex?O%28s%2Co%29) : 상태 s에서 관측값 o를 인지 할 확률을 지정하는 관측 모델
 많은 MDP와 POMDP 접근법은 이 논문의 범위를 벗어나지만 각 상태는 행동들을 벗어나는 확률분포보다는 단일 행동에 매핑된다는 점에서 모든 경우에 최적의 policy는 결정적(deterministic)입니다.
 
-### 2.2 Game Theory
+### 2.2. Game Theory
 게임이론은 결정이론(decision theory)을 다수 에이전트들의 상호작용으로 확대한 개념입니다. 게임이란 한명 혹은 그 이상의 플레이어의 상호작용을 통해 명시된 성과를 얻을 수 있도록 하는 규칙들의 집합으로 정의됩니다. 게임은 다음의 컴포넌트들로 구성되어있습니다.
 
   -![equation](https://latex.codecogs.com/gif.latex?S) : 상태 집합(set of states), ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D)는 최초의 상태값 입니다.
@@ -117,7 +117,8 @@ R(s) : 보상 함수(reward function)
 
 각 게임은 상태 ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%200%20%7D)에서 시작하여 어떤 터미널 상태에 도달 할 때까지 시간 t = 1,2,... 에 걸쳐 진행합니다. 각 플레이어 ![equation](https://latex.codecogs.com/gif.latex?%7B%20k%20%7D_%7B%20i%20%7D)는 함수  ![equation](https://latex.codecogs.com/gif.latex?%u3139)를 경유하여 다음 단계  ![equation](https://latex.codecogs.com/gif.latex?%7B%20s%20%7D_%7B%20t&plus;1%20%7D)로 가는 행동(예:영화 만들기)을 취합니다. 각 플레이어는 그들의 performance에 값을 할당하는 보상(효용함수 R로 정의된)을 받습니다. 이 값들(금전적 혹은 포인트수를 나타내는 양의 숫자, 발생 비용을 나타내는 음의 수)은 임의의 수입니다. 하지만 많은 게임에서 비 단말(non-terminal) 상태에 0의 보상을 할당하고 이겼을때는 +1, 비겼을 때는 0, 졌을 때는 -1을 각각 할당해 주는것이 일반적입니다. 이것들은 단말상태(terminal state)의 게임 이론적 값들 입니다. 각각의 플레이어들의 전략(혹은 정책(policy))은 상태 s가 주어졌을 때 행동 a를 선택할 확률을 결정하는 역할을 합니다. 만약 어떤 플레이어도 일방적으로 전략을 바꿈으로써 이익을 취할 수 없다면 해당 플레이어 전략들의 조합(Combination)은 내쉬 균형(Nash equilibrium)을 형성하게 됩니다. 그러한 균형(equilibrium)은 항상 존재하지만, 실제 게임에서 그것을 계산하는 것은 일반적으로 굉장히 어렵습니다.
 
-####2.2.1 조합 게임(Combinatorial Games)
+####2.2.1. 조합 게임(Combinatorial Games)
+
 게임은 다음의 특성에 따라 분류됩니다.
 
   -제로섬(Zero-sum): 모든 플레이어들의 보상의 합이 0가 되는 경우입니다.(서로가 엄격하게 경쟁하는 경우)
@@ -132,13 +133,12 @@ R(s) : 보상 함수(reward function)
 
 위의 특성을 전부 만족시키며 두명이 플레이하는 게임은 조합 게임(Combinatorial Games)로 기술됩니다. 이것들은 바둑, 체스, Tic-Tac-Toe 등과 같은 게임을 포함합니다. 솔리테르 퍼즐(solitaire puzzles)는 퍼즐 디자이너와 puzzle solver간에 combinatorial game으로 묘사 될 수 있지만, 2 인 이상의 게임은 게임 도중 발생 할 수 있는 연합의 사회적 측면으로 인해 조합으로 간주되지 않습니다. Combinatorial 게임은 AI 실험을 위한 우수한 마루타를 만듭니다. 이것들은 단순한 규칙에 의해 정의 된 환경들로 제어되는 것으로 보일 것입니다. 하지만 Go에 의해 입증 된 바와 같이 상당한 연구 과제를 제시 할 수 있을 정도로 일반적으로는 상당히 심오하고 복잡합니다.
 
-####2.2.2 실제 게임에서의 인공지능(AI in Real Games)
-실세계의 게임들은 일반적으로 지연적 보상 구조(delayed reward structure)를 수반하게 됩니다. 단말들(terminal states)에서 얻어지는 이 보상들은 각 플레이어들이 얼마나 잘 하고 있는지를 정확하게 묘사합니다. 그러므로 게임들은 일반적으로 다음과 같은 결정트리의 형태로 설계됩니다. 일반적으로 ![equation](https://latex.codecogs.com/gif.latex?%5Calpha%20-%5Cbeta)휴리스틱이 트리를 가지치기하는데 사용하게 됩니다. 
+#### 2.2.2 실제 게임에서의 인공지능(AI in Real Games)
+실세계의 게임들은 일반적으로 지연적 보상 구조(delayed reward structure)를 수반하게 됩니다. 단말들(terminal states)에서 얻어지는 이 보상들은 각 플레이어들이 얼마나 잘 하고 있는지를 정확하게 묘사합니다. 그러므로 게임들은 일반적으로 다음과 같은 결정트리의 형태로 설계됩니다.  
 
-  -미니맥스(Minimax)는 각 상태에서 상대의 최대 보상을 최소화 하는 시도를 합니다. 그리고 이것은 두 플레이어의 combinatorial games를 위한 전통적인 탐색 접근법입니다. 탐색은 일반적으로 시기상조적으로 중단하게 되며, 게임의 성과를 측정하는데 사용되는 value function을 사용합니다. 그리고 ![equation](https://latex.codecogs.com/gif.latex?max%5E%7B%20n%20%7D)알고리즘은 비제로섬게임의 미니맥스와 흡사합니다.
+  -미니맥스(Minimax)는 각 상태에서 상대의 최대 보상을 최소화 하는 시도를 합니다. 그리고 이것은 두 플레이어의 combinatorial games를 위한 전통적인 탐색 접근법입니다. 탐색은 일반적으로 시기상조적으로 중단하게 되며, 게임의 성과를 측정하는데 사용되는 value function을 사용합니다. 일반적으로 ![equation](https://latex.codecogs.com/gif.latex?%5Calpha%20-%5Cbeta)휴리스틱이 트리를 가지치기하는데 사용하게 됩니다. 그리고 ![equation](https://latex.codecogs.com/gif.latex?max%5E%7B%20n%20%7D)알고리즘은 비제로섬게임의 미니맥스와 흡사합니다.
 
-  -익스펙티맥스(expectimax)는 상태에서 다른 상태로의 전환이 확률론적(probabilistic)인 확률적(stochastic) 게임에 대한 minimax를 일반화합니다. chance node의 값은 
+  -익스펙티맥스(expectimax)는 어떤 상태에서 다른 상태로의 전환이 확률론적(probabilistic)인 확률적(stochastic) 게임에 대한 minimax를 일반화된 형태입니다. chance node의 값은 확률에 따라 매겨진 자식노드들의 가중치 합으로 정의됩니다. 그렇지 않다면 검색방법은 ![equation](https://latex.codecogs.com/gif.latex?%7B%20max%20%7D%5E%7B%20n%20%7D)과 동일합니다. 가지치기 전략들은 chance node들의 영향으로 인해 더 어려워집니다.
 
-ㄱ
+  -Miximax는 single-player expectimax 와 유사하며 주로 완전한 정보를 얻을 수 없는 게임에서 사용됩니다. 상대 결정 노드(opponent decision node)를 chance node로 취급하기 위해 미리 정의 된 상대 전략(opponent strategy)을 사용합니다.
 
-  -미니맥스(Minimax)는 
