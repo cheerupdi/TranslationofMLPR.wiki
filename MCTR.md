@@ -1,5 +1,6 @@
 # MCTR
 ## 1. 소개
+
  몬테카를로는 decision space에서 랜덤 샘플들을 통해 얻어진 도메인의 최적의 결정을 찾기 위한 방법이며 결과에 따른 search tree를 만들게 됩니다. 특히 게임이나 계획문제처럼 연속적인 결정문제로서 표현될 수 있는 AI분야에서 이미 심오한 영향을 끼치고 있습니다.
  MCTS가 처음 발견된 이후 5년동안은 AI 연구에 좀더 초점이 맞춰져 있었습니다. Computer Go 도전 과제의 성과에 자극받은 연구자들은 현재 MCTS가 성공하고 실패 할 때를 이해하고 기본 알고리즘을 확장하고 수정하는 과정에 있습니다. 이러한 개발은 MCTS가 선택의 도구로써 게임 및 기타 의사 결정 응용 프로그램의 범위를 크게 넓히고 성능을 한 단계 높여주도록 합니다. MCTS는 더 많은 컴퓨팅 성능으로 인해 일반적으로 더 나은 성능을 제공하는 statistical anytime algorithm입니다. 또한 도메인 지식이 거의 또는 전혀없는 상태에서 사용할 수 있으며 다른 기술이 실패한 어려운 문제에 성공했습니다. 여기에서 우리는 MCTS를 사용하여 새로운 문제를 해결하는 방법과 tree와 directed graph를 검색하는 이 강력한 접근법을 조사해 볼 것입니다.
 
@@ -145,7 +146,7 @@ R(s) : 보상 함수(reward function)
 ### 2.3. Monte Carlo Methods
   몬테카를로 방법은 난해한 적분에 대한 근사치를 구하기 위해 사용 된 통계 물리학에 뿌리를 두고 있으며 게임 연구를 비롯한 다양한 영역에서 사용되었습니다. Abramson은 샘플링 방법이 게임 이론적 이동 값을 구하는데 유용함을 증명하기도 하였습니다. Gelly와 Silver가 사용하는 노테이션을 적용하면 행동의 Q-value는 단순히 그 액션에 대한 기대보상(expected reward)입니다:
 
-![equation](https://latex.codecogs.com/gif.latex?Q%28s%2Ca%29%3D%5Cfrac%20%7B%201%20%7D%7B%20N%28s%2Ca%29%20%7D%20%5Csum%20_%7B%20i%3D1%20%7D%5E%7B%20N%28s%29%20%7D%7B%20%7B%20%5CIota%20%7D_%7B%20i%20%7D%28s%2Ca%29%7B%20z%20%7D_%7B%20i%20%7D%20%7D)
+![equation](https://latex.codecogs.com/gif.latex?Q%28s%2Ca%29%3D%5Cfrac%7B%201%20%7D%7B%20N%28s%2Ca%29%20%7D)![equation](https://latex.codecogs.com/gif.latex?%5Csum%20_%7B%20i%3D1%20%7D%5E%7B%20N%28s%29%20%7D%7B%20%7B%20%5CIota%20%7D_%7B%20i%20%7D%28s%2Ca%29%7B%20z%20%7D_%7B%20i%20%7D%20%7D)
 
   - ![equation](https://latex.codecogs.com/gif.latex?N%28s%2Ca%29) : 상태 s에서 선택되온 행동 a의 횟수입니다. 
 
@@ -161,4 +162,16 @@ R(s) : 보상 함수(reward function)
 
 ### 2.4 Bandit-Based Methods
 Bandit problems는 최적의 행동을 끊임없이 취함으로써 축적되는 보상을 최대화 하기 위하여 K개의 행동들중에 하나를 선택해야 할 필요가 있을 때의 연속적인 결정문제(decision problems)로 잘 알려져 있습니다. 보상의 분포가 어떻게 생긴지 잘 모를뿐더러 과거 관측치에 따르면 잠재적인 보상이 측정될수 있기때문에 어떤 행동을 선택하는건 참 어렵습니다. 이건 활용-탐험 딜레마(exploitation-exploration dilemma)를 야기합니다. 현재 최적 상태라고 여겨지는 행동을 활용할지와 현재는 부차적인 것으로 보이지만 장기적으로는 우월 할 수 있는 다른 행동을 탐험할지 여부를 균형을 맞추는게 필요한 문제가 활용-탐험 딜레마(exploitation-exploration dilemma) 입니다.
- ㅇ
+ K-armed bandit은 i가 bandit의 arm을 가리키며 ![equation](https://latex.codecogs.com/gif.latex?1%5Cle%20i%5Cle%20K%2C%5Cquad%20n%5Cge%201)인 확률 변수 ![equation](https://latex.codecogs.com/gif.latex?%7B%20X%20%7D_%7B%20i%2Cn%20%7D)에 의해 정의됩니다. 연속적인 bandit i번의 행위를 통해 알려지지 않은 법칙과 알수없는 expectation ![equation](https://latex.codecogs.com/gif.latex?%7B%20%5Cmu%20%7D_%7B%20i%20%7D) 에 따라 형성된 iid한 분포를 가지는 ![equation](https://latex.codecogs.com/gif.latex?%7B%20X%20%7D_%7B%20i%2C1%20%7D%2C%7B%20X%20%7D_%7B%20i%2C2%20%7D%2C%7B%20X%20%7D_%7B%20i%2C3%20%7D%2C...) 들을 산출할 수 있습니다. 과거의 보상을 토대로 플레이할 반딧을 결정하는 정책을 사용함으로써 K-armed bandit problem 에 접근 할 수 있습니다.
+
+#### 2.4.1. Regret
+policy는 플레이어의 regret을 최소화 하는 방향으로 설계됩니다. n 번의 플레이를 하고나서의 regret 함수는 다음과 같이 정의됩니다.
+
+![equation](https://latex.codecogs.com/gif.latex?%7B%20R%20%7D_%7B%20N%20%7D%3D%7B%20%5Cmu%20%7D%5E%7B%20*%20%7Dn-%7B%20%5Cmu%20%7D_%7B%20j%20%7D%5Csum%20_%7B%20j%3D1%20%7D%5E%7B%20K%20%7D%7B%20%5CEpsilon%20%5B%7B%20T%20%7D_%7B%20j%20%7D%28n%29%5D%20%7D)
+
+![equation](https://latex.codecogs.com/gif.latex?%7B%20%5Cmu%20%7D%5E%7B%20*%20%7D) : 가능성들중에 최고의 expected reward입니다.
+
+![equation](https://latex.codecogs.com/gif.latex?%5CEpsilon%20%5B%7B%20T%20%7D_%7B%20j%20%7D%28n%29%5D) : n개의 플레이중에 j번째 arm이 플레이될 expected number 입니다.
+
+다른말로 regert은 best bandit을 플레이 하지 않았을 때 나타날 expected loss라고 볼 수 있습니다. 0이 아닌 확률을 모든 arm에 붙이는게 필요함을 강조하는게 중요한데 왜냐면 덜 optimal한 arm에서 일시적인 promising reward 때문에 레알 optimal한 arm을 잃어버리지 않기 위해서입니다. 그런 사태를 막으려면 지금까지 관찰된 보상에서 UCB(upper confidence bound)를 설정하는게 중요합니다.
+학회논문에서 보면 Lai와 Robbins는 reward distribution의 큰 class 에서 빅오 O(ln n)보다 느리게 성장하는 regret을 쓰는 policy는 없다고 보여주고 있습니다. 만약 regret의 성장이 이 비율의 상수인자랑 비슷하다면 policy는 나중에 exploration-exploitation problem 을 해결 할 수 있다고 보여집니다.
